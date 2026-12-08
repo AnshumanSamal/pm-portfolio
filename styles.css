@@ -299,6 +299,14 @@ a:focus-visible, button:focus-visible, .carousel:focus-visible {
   letter-spacing: .14px;
   text-decoration: none;
 }
+.playground-back picture {
+  display: flex;
+  flex: none;
+}
+.playground-back img {
+  display: block;
+  flex: none;
+}
 .playground-back:hover { text-decoration: underline; }
 
 /* Keep navigation native so history, new tabs, and deep links still work. */
