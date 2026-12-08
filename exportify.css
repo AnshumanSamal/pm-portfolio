@@ -1,0 +1,175 @@
+@import url("case-carousel.css");
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/turnip/ibm-plex-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/turnip/ibm-plex-mono-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/turnip/ibm-plex-mono-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rubik;
+  src: url("assets/turnip/rubik.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+html:has(.exportify-page) { background: #f5f5f5; }
+.exportify-page {
+  --exportify-gutter: clamp(16px, 5.83vw, 24px);
+  --exportify-inner: min(1274px, calc(100% - 2 * var(--exportify-gutter)));
+  --exportify-major-gap: clamp(48px, 8vw, 100px);
+  --exportify-block-gap: clamp(32px, 4.5vw, 60px);
+  width: 100%;
+  background: #f5f5f5;
+  color: #121212;
+}
+.exportify-page .site-header { width: var(--exportify-inner); margin: 0 auto 33px; position: relative; }
+.exportify-page .site-header::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  inset-inline: 0;
+  border-bottom: 1px dashed #c7c7c7;
+  opacity: .65;
+}
+.exportify-back {
+  display: flex;
+  width: var(--exportify-inner);
+  margin: 0 auto clamp(40px, 5vw, 69px);
+  color: #121212;
+}
+.exportify-back img { flex: none; }
+
+.exportify-main {
+  display: grid;
+  gap: var(--exportify-major-gap);
+  min-width: 0;
+  font: 14px/1.45 "IBM Plex Mono", "Courier New", monospace;
+}
+.exportify-main > :not(.exportify-carousel) { width: var(--exportify-inner); margin-inline: auto; }
+.exportify-hero {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  text-align: center;
+  font-family: Rubik, Inter, Arial, sans-serif;
+}
+.exportify-hero h1 { font-size: clamp(42px, 5.6vw, 64px); line-height: .94; }
+.exportify-hero > p { max-width: 851px; font-size: clamp(29px, 4.1vw, 50px); font-weight: 500; line-height: 1.2; }
+.exportify-hero small { margin-top: 10px; font-family: Inter, Arial, sans-serif; font-size: clamp(14px, 1.5vw, 20px); line-height: 35px; }
+.exportify-brief { display: grid; grid-template-columns: minmax(0, 537px) 160px; justify-content: space-between; gap: 28px; }
+.exportify-brief .exportify-prose { gap: 8px; }
+.exportify-carousel {
+  --case-slide-width: clamp(440px, 72.1vw, 991px);
+  --case-slide-gap: clamp(24px, 3.64vw, 50px);
+  margin-top: calc(var(--exportify-block-gap) - var(--exportify-major-gap));
+}
+.exportify-carousel .case-carousel-controls { width: var(--exportify-inner); margin-inline: auto; }
+.exportify-carousel + .exportify-section { margin-top: -56px; }
+
+.exportify-section { display: grid; gap: var(--exportify-block-gap); min-width: 0; }
+.exportify-section h2 { font-size: clamp(31px, 5vw, 64px); line-height: 1.3; }
+.exportify-prose { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.exportify-prose h3 { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.exportify-prose h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.exportify-prose ul { padding-inline-start: 1.35em; }
+.exportify-prose strong { font-weight: 600; }
+.exportify-section > .exportify-prose h3 { margin-bottom: clamp(8px, 2.6vw, 36px); }
+
+.exportify-editorial img,
+.exportify-panel img,
+.exportify-gallery img { display: block; width: 100%; height: auto; }
+.exportify-panel img, .exportify-editorial img { border-radius: 14px; }
+.exportify-platforms { display: grid; gap: 24px; }
+.exportify-platforms img { display: block; border-radius: 5px; }
+.exportify-platforms h4 { margin-block: 7px; }
+.exportify-platforms p + p { margin-top: 4px; }
+
+.exportify-principles,
+.exportify-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.exportify-principles > article,
+.exportify-flow li { padding: 10px; border: 1px solid #a1a0a6; border-radius: 8px; }
+.exportify-flow { margin: 0; padding: 0; gap: 50px 56px; list-style: none; }
+.exportify-flow li { position: relative; }
+.exportify-flow li:nth-child(5) { grid-row: 2; grid-column: 4; }
+.exportify-flow li:nth-child(6) { grid-row: 2; grid-column: 3; }
+.exportify-flow li:nth-child(7) { grid-row: 2; grid-column: 2; }
+.exportify-arrow { position: absolute; top: 50%; left: calc(100% + 5px); width: 46px; }
+.exportify-flow li:nth-child(4) .exportify-arrow { top: calc(100% + 24px); left: 50%; width: 34px; transform: translate(-50%,-50%) rotate(90deg); }
+.exportify-flow li:nth-child(n+5) .exportify-arrow { left: auto; right: calc(100% + 5px); rotate: 180deg; }
+
+.exportify-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 52px; row-gap: 60px; }
+.exportify-gallery figcaption { margin-top: 10px; text-align: center; font-size: 11px; }
+.exportify-closing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 14vw, 200px); }
+.exportify-contact { display: grid; grid-template-columns: minmax(120px, 400px) minmax(0, 1fr); align-items: center; gap: clamp(30px, 10vw, 136px); color: #464644; }
+.exportify-contact img { display: block; width: 100%; height: auto; }
+.exportify-contact h2 { margin-bottom: 12px; font-size: clamp(25px, 4.4vw, 50px); letter-spacing: .2em; line-height: 1.2; }
+
+@media (min-width: 1200px) {
+  .exportify-brief { min-height: 191px; }
+  .exportify-about { min-height: 179px; align-content: space-between; }
+  .exportify-competition { min-height: 1252px; align-content: space-between; }
+  .exportify-platforms article { min-height: 214px; }
+  .exportify-blueprint { min-height: 628px; align-content: space-between; }
+}
+@media (max-width: 800px) {
+  .exportify-principles, .exportify-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .exportify-flow li:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .exportify-arrow { display: none; }
+  .exportify-gallery { gap: 30px 20px; }
+}
+@media (max-width: 600px) {
+  .exportify-page { --exportify-block-gap: 40px; --exportify-major-gap: 48px; margin-block: 0; }
+  .exportify-page .site-header { gap: 12px; padding: 18px 0 12px; margin: 0 auto; }
+  .exportify-page .site-header .site-name { font-size: 20px; line-height: 24px; }
+  .exportify-page .site-header nav > * { font-size: 12px; line-height: 40px; }
+  .exportify-page .site-header::after { inset: auto calc(-1 * var(--exportify-gutter)) 0; }
+  .exportify-back { height: 46px; margin-bottom: 0; padding: 0; font-size: 12px; }
+  .exportify-back img { width: 15px; height: 15px; }
+  .exportify-hero { padding-block: 52px 8px; gap: 18px; }
+  .exportify-hero h1 { font-size: 40px; line-height: 1.2; }
+  .exportify-hero > p { font-size: 30px; font-weight: 500; line-height: 1.2; }
+  .exportify-hero small { margin: 0; line-height: 23px; }
+  .exportify-main { line-height: 21px; }
+  .exportify-brief { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .exportify-carousel {
+    --case-slide-width: calc(100vw - 2 * var(--exportify-gutter));
+    --case-slide-gap: 16px;
+    width: var(--exportify-inner);
+    margin-inline: auto;
+    margin-top: -16px;
+    gap: 4px;
+  }
+  .exportify-carousel .case-carousel-controls { width: 100%; }
+  .exportify-carousel + .exportify-section { margin-top: -16px; }
+  .exportify-section h2 { font-size: 29px; line-height: 38px; }
+  .exportify-prose { gap: 18px; }
+  .exportify-section > .exportify-prose h3 { margin-bottom: 3px; }
+  .exportify-editorial img { height: 400px; object-fit: cover; }
+  .exportify-editorial img, .exportify-panel img { border-radius: 10px; }
+  .exportify-principles, .exportify-flow, .exportify-gallery, .exportify-closing, .exportify-contact { grid-template-columns: minmax(0, 1fr); }
+  .exportify-flow { gap: 28px; }
+  .exportify-flow li:not(:last-child)::after {
+    content: "↓";
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .exportify-gallery { gap: 32px; }
+  .exportify-contact { justify-items: center; text-align: center; gap: 24px; padding-bottom: 64px; }
+  .exportify-contact img { width: min(260px, 100%); }
+  .exportify-contact h2 { margin-bottom: 24px; font-size: 27px; }
+}
