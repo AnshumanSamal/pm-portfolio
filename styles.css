@@ -158,14 +158,6 @@ a:focus-visible, button:focus-visible, .carousel:focus-visible {
   .site-header h1, .site-header .site-name { font-size: clamp(23px, 5.5vw, 26px); }
   .site-header nav { justify-content: space-between; gap: 0 8px; }
   .site-header nav > * { padding: 0; font-size: clamp(14px, 3.55vw, 16px); line-height: 44px; }
-  .site-header::after {
-    position: absolute;
-    inset: auto -20px 0;
-    border-bottom: 1px dashed currentColor;
-    opacity: .45;
-    content: "";
-  }
-  :is(#home, .about-page, .playground-page) .site-header::after { content: none; }
   .bio, .bio-details { gap: 14px; }
   .chip-group { margin-top: 24px; }
   .chips { font-size: 12px; }

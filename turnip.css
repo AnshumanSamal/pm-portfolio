@@ -168,11 +168,6 @@ html:has(.turnip-page) { background: #f7f7f0; }
   .turnip-page .site-header { gap: 12px; margin-bottom: 1px; padding: 18px 0 12px; }
   .turnip-page .site-header .site-name { font-size: 20px; line-height: 24px; }
   .turnip-page .site-header nav > * { font-size: 12px; line-height: 40px; }
-  .turnip-page .site-header::after {
-    inset-inline: calc(-1 * var(--turnip-gutter));
-    border-color: #c7c7c7;
-    opacity: .7;
-  }
   .turnip-back { height: 60px; margin: 0; font-size: 12px; }
   .turnip-back picture { display: flex; }
   .turnip-back img { width: 15px; height: 15px; }
