@@ -165,6 +165,7 @@ a:focus-visible, button:focus-visible, .carousel:focus-visible {
     opacity: .45;
     content: "";
   }
+  :is(#home, .about-page, .playground-page) .site-header::after { content: none; }
   .bio, .bio-details { gap: 14px; }
   .chip-group { margin-top: 24px; }
   .chips { font-size: 12px; }
